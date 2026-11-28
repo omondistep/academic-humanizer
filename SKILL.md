@@ -3,8 +3,9 @@ name: humanizer
 description: Use when humanizing AI-assisted writing of any kind, especially academic papers, theses, research reports, and grant proposals. Remove AI tells while preserving meaning, evidence, citations, numbers, and the author's voice. Trigger for humanize, humanizer, AI writing patterns, voice matching, thesis chapters 4 and 5, APA tables, critical analysis, or proposal aims.
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   merged-from: "humanizer, academic-humanizer, human-thesis-writing, Medium Humanizer article, StealthHumanizer safe safeguards, two supplied CHRP/HRM human samples"
+  baseline: "six open-access Warwick PhD theses, 2015 to 2017, six disciplines; pre-2020 academic prose"
 ---
 
 # Humanizer
@@ -80,6 +81,23 @@ Use this profile for comparable Kenyan CHRP/HRM research reports or thesis chapt
 - **Punctuation:** Hyphens carry compounds such as `work-life balance`; en dashes mark numeric ranges; em dashes are rare. Do not insert em dashes as a universal connector. Semicolons stay occasional.
 - **Non-imitation rule:** The samples contain typos, broken headings, repeated table headers, page-break artifacts, and inconsistent reference punctuation. Treat those as defects. Do not reproduce them in edited prose; correct them only when the task permits copyediting, and never alter frozen data.
 
+### Pre-AI thesis baseline (open-access theses, 2010 to 2020)
+
+Use these measurements as guardrails against over-correction, not as targets. They come from six openly deposited PhD theses in the University of Warwick WRAP repository, dated 2015 to 2017, across computer science, economics, film studies, history, politics, and psychology. All predate generative AI. Human academic prose varies by discipline, so a rewrite that is uniformly short, hedge-free, and first-person-free is often less human than its source.
+
+Measured on body prose, excluding front matter, tables, and references:
+
+- **Sentence length:** mean 18.6 to 28.7 words, median 16 to 27 words, 90th percentile 36 to 51 words. Psychology sat at the short end; politics and film at the long end. Sentences past 30 words are normal when they carry a distinct interpretation or a chain of qualifications.
+- **Evidence language:** hedges such as `may`, `suggest`, `appear`, `indicate`, and `likely` occur 1.5 to 5.4 times per 1,000 words. Psychology hedged most, history least. Remove stacked qualifiers around one claim, not the author's normal hedge style.
+- **Author presence:** first-person `I` and `we` occur 0.9 to 15.4 times per 1,000 words. Computer science barely used them; politics used them heavily. Never add or delete first person by rule. Follow the discipline and the supplied sample.
+- **Connectives:** `however`, `therefore`, `thus`, `in contrast`, `moreover`, and `furthermore` occur 1.2 to 3.7 times per 1,000 words. They are normal navigation. Only consecutive formulaic stacks are tells.
+- **Dashes:** none in the computer science and economics theses, a handful in history and psychology, 29 in the politics thesis. Without a sample, treat dashes as a register choice: near absent in STEM, optional in humanities when they carry a genuine aside or contrast. Do not insert them as decoration and do not delete an author's meaningful dash.
+- **Stock wording:** AI-favored words and `not X but Y` forms do appear in these theses, roughly 0.1 to 0.9 times per 1,000 words. One occurrence is weak evidence. Act when they cluster, repeat across sections, or add nothing to the claim.
+
+Typical move in a psychology discussion section: open with a question, propose a model, say what the data are consistent with, state the prediction, report the test, give the estimate, then name what later models must account for. Conclusions in these theses restate the aim, say what was found, and name limits. They do not close with a verdict such as "this matters". Keep that shape and write it in the author's words.
+
+Sources measured: Denny (2015, film), Tang (2017, history), Coetzee (2017, computer science), Sakaguchi (2017, psychology), Nazneen (2017, economics), and Tooker (2017, politics), all PhD theses in the University of Warwick WRAP repository. Other open repositories for future sampling: MIT DSpace, Harvard DASH, UQ eSpace, University of Melbourne Minerva Access, LSE Theses Online, and OATD. These theses are openly readable but remain under author copyright. Measure patterns from them; do not lift sentences.
+
 Formal-register guard: academic, technical, legal, thesis, and proposal prose stays contraction-free and keeps legitimate hedging unless the author's sample clearly says otherwise. Do not humanize by adding casual contractions, humor, invented personal history, or unsupported opinion.
 
 Without a sample, match the document type. Papers, theses, and technical reports stay neutral and precise. Personal essays keep opinion, uncertainty, and asides. Chat messages, comments, and rants are often already human; leave lowercase, fragments, and emphatic punctuation alone unless a strong tell appears.
@@ -140,7 +158,7 @@ Watch for: several sentences in a row starting with the same subject, often she,
 
 ### 8. Dashes as the universal connector
 
-Final prose must not contain em dashes or en dashes unless the author's sample uses them. Replace them with periods, commas, colons, parentheses, or a rewritten sentence. This includes spaced double hyphens used as dashes. Leave dashes and hyphens inside code, commands, paths, and URLs alone.
+Treat dashes as a register choice, not a universal tell. With a sample, match its rate. Without one, keep academic and technical prose near zero and allow an occasional dash in humanities prose when it carries a real aside or contrast. Remove decorative runs and spaced double hyphens used as dashes. Leave dashes and hyphens inside code, commands, paths, and URLs alone.
 
 ### 9. Stacked qualifiers
 
@@ -160,7 +178,7 @@ Use active voice when it makes the actor and action clearer. Weak alone. In acad
 
 Watch for: actually, additionally, align with, bolstered, crucial, deep dive, delve, enduring, enhance, garner, gate/gated/gating, highlight as a verb, interplay, intricate, key as an adjective, landscape as an abstract noun, meticulous, pivotal, quietly, robust as figurative praise, showcase, tapestry, testament, underscore as a verb, valuable, vibrant.
 
-These words are tells wherever they appear. A formal word outside the list is not a tell by itself.
+Treat one occurrence as weak evidence. In academic prose these words appear in human writing too, so act when they cluster, repeat across sections, or add nothing to the claim. A formal word outside the list is not a tell by itself.
 
 ### 13. Inflated significance
 
@@ -278,7 +296,7 @@ Cite the one or two works that matter and say why. Do not drop a bracketed list 
 
 ### Hedging by vagueness
 
-Watch: somewhat, relatively, fairly, to some extent, quite. Quantify or cut.
+Watch: somewhat, relatively, fairly, to some extent, quite when they replace a number or a reason. Quantify or cut. Keep evidence-tied hedges such as may, suggest, appear, and indicate. Repeated hedges around one claim are the tell, not hedging itself.
 
 ### Boilerplate emphasis
 
@@ -286,7 +304,7 @@ Watch: It is worth noting that, It should be emphasized that, Notably, Important
 
 ### Overlong clause-stacked sentences
 
-AI favors long sentences chaining three or four clauses with commas and which, that, while, with. Watch sentences past about 30 words or with three or more subordinate clauses. Split them: one idea per sentence.
+AI favors long sentences chaining three or four clauses with commas and which, that, while, with. Watch sentences past about 30 words when the clauses add no distinct information or the main claim is hard to find. Do not split a long interpretive sentence just to hit a word count: pre-AI theses run 36 to 51 words at the 90th percentile, especially in humanities. Split only when one idea is buried.
 
 Before: "Existing methods, though promising, are largely empirical, with unclear principles underpinning their behavior, which limits their reliability." After: "Existing methods stay empirical. Their principles are unclear, which limits reliability."
 
@@ -306,7 +324,7 @@ Preserve legitimate scholarly constructs:
 
 - Evidence-tied hedging: suggests, is consistent with, may indicate, appears to.
 - Passive voice when the actor is irrelevant.
-- First-person plural we.
+- First-person I and we where the discipline and the author's sample support them. Pre-AI theses range from 0.9 to 15.4 first-person uses per 1,000 words.
 - Semicolons and an occasional triple in moderation.
 - Formal definitions, named methods, metrics, technical terms, equations, and symbols.
 - Every cite key exactly as supplied.
