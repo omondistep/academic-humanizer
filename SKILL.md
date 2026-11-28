@@ -1,17 +1,18 @@
 ---
 name: humanizer
-description: Use when humanizing AI-assisted writing of any kind, especially academic papers, theses, research reports, and grant proposals. Remove AI tells while preserving meaning, evidence, citations, numbers, and the author's voice. Trigger for humanize, humanizer, AI writing patterns, voice matching, thesis chapters 4 and 5, APA tables, critical analysis, or proposal aims.
+description: Use when detecting or humanizing AI-assisted writing of any kind, especially academic papers, theses, research reports, and grant proposals. Scan documents sentence by sentence and paragraph by paragraph to identify likely AI-written text, map detector-report highlights, then remove AI tells while preserving meaning, evidence, citations, numbers, and the author's voice. Trigger for humanize, humanizer, detect AI text, AI sentence detection, flag AI paragraphs, AI writing patterns, voice matching, thesis chapters 4 and 5, APA tables, critical analysis, or proposal aims.
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   merged-from: "humanizer, academic-humanizer, human-thesis-writing, Medium Humanizer article, StealthHumanizer safe safeguards, two supplied CHRP/HRM human samples"
   baseline: "six open-access Warwick PhD theses, 2015 to 2017, six disciplines; pre-2020 academic prose"
   evidence: "supplied 2025 to 2026 AI-versus-human comparisons, stylometry studies, and a Turnitin AI report"
+  capability: "sentence-level AI detection, paragraph-level audit, detector-highlight mapping, spot rewrite, fidelity gate"
 ---
 
 # Humanizer
 
-One skill for human, evidence-bound writing. It combines general AI-tell removal, the Medium Humanizer's voice and audit passes, academic claim discipline, thesis chapter craft, and proposal mode.
+One skill for human, evidence-bound writing. It adds a sentence-level detection pass before rewriting, then combines general AI-tell removal, the Medium Humanizer's voice and audit passes, academic claim discipline, thesis chapter craft, and proposal mode.
 
 ## Core principle
 
@@ -23,14 +24,30 @@ Academic writing already has a correct human voice: neutral, precise, and tied t
 - Drafting or humanizing thesis Chapters 4 and 5, including APA tables and interpretation.
 - Writing NSF, NIH, fellowship, or foundation proposals, where vision must be matched to feasibility.
 - Reviewing any AI-assisted prose for staged openers, one-line closers, forced triads, dash overuse, inflated claims, fake analytical tone, generic corporate phrasing, stock AI words, bold-label clutter, or filler.
+- Scanning a document sentence by sentence and paragraph by paragraph to identify likely AI-written passages before any rewrite.
+- Mapping highlights from a Turnitin or other detector report back to exact DOCX sentences, then rewriting only the flagged prose.
 
 ## Workflow
 
 1. **Read everything.** Read the whole manuscript and any writing sample. Note document type: paper, thesis chapter, report, or proposal. Note venue or audience. When a writing sample is supplied, audit it paragraph by paragraph before editing: record language register, sentence-length distribution in the body chapters, sentences per paragraph, paragraph evenness, paragraph roles, starters, transitions, hedging, phrase reuse, and punctuation habits.
-2. **Audit before editing.** Produce a compact table with location, pattern, severity (high, medium, low), proposed fix, and evidence impact. For every empirical claim, note whether evidence is present in the text and whether the verb strength matches that evidence.
-3. **Rewrite in three passes.** Pass 1, voice: add authorial judgment, vary rhythm and paragraph length, reuse the effective term instead of cycling synonyms, use first person where it fits, replace abstractions with specifics, and allow mixed feelings. Pass 2, AI tells: remove the patterns catalogued below. Pass 3, audit: ask "What still gives this away as AI?", answer briefly, then revise once more. Spot-repair only flagged sentences and leave clean prose untouched. Keep the same structure and content. Cover everything the original covered. If the original had five paragraphs, the rewrite has five paragraphs.
-4. **Verify with a fidelity gate.** Treat numbers, dates, negation, cite keys, entities, URLs, equations, symbols, and protected tokens as hard freezes. Number recall and negation consistency must be 100 percent. If anything drifts, block the output and revert that sentence. Read aloud for rhythm and surviving tells. Check top patterns again: contrasts, closers, triads, dashes, and bold labels.
-5. **Report.** Return a draft rewrite, a severity-tagged audit, the final rewrite, and a brief change report covering patterns removed, claims softened or tied to evidence, fidelity gate result (passed or reverted with reason), and any gaps the author must fill.
+2. **Detect before editing.** Run the pre-rewrite detection pass below. Build a sentence inventory, import any detector-report highlights, score sentence-level and paragraph-level signals, and produce a detection map with locations, confidence, and recommended actions. Detector output is a signal, not proof.
+3. **Audit before editing.** Produce a compact table with location, pattern, severity (high, medium, low), proposed fix, and evidence impact. For every empirical claim, note whether evidence is present in the text and whether the verb strength matches that evidence. Use the detection map to decide which sentences enter the rewrite.
+4. **Rewrite in three passes.** Pass 1, voice: add authorial judgment, vary rhythm and paragraph length, reuse the effective term instead of cycling synonyms, use first person where it fits, replace abstractions with specifics, and allow mixed feelings. Pass 2, AI tells: remove the patterns catalogued below. Pass 3, audit: ask "What still gives this away as AI?", answer briefly, then revise once more. Spot-repair only flagged sentences and leave clean prose untouched. Keep the same structure and content. Cover everything the original covered. If the original had five paragraphs, the rewrite has five paragraphs.
+5. **Verify with a fidelity gate.** Treat numbers, dates, negation, cite keys, entities, URLs, equations, symbols, and protected tokens as hard freezes. Number recall and negation consistency must be 100 percent. If anything drifts, block the output and revert that sentence. Read aloud for rhythm and surviving tells. Check top patterns again: contrasts, closers, triads, dashes, and bold labels.
+6. **Report and rescan.** Return the detection map, a draft rewrite, a severity-tagged audit, the final rewrite, and a brief change report covering patterns removed, claims softened or tied to evidence, fidelity gate result (passed or reverted with reason), and any gaps the author must fill. Rescan only the changed sentences for surviving high or medium signals.
+
+### Pre-rewrite AI detection pass
+
+Run this before any rewrite. The output is a detection map, never a verdict. Label passages `likely AI`, `suspected`, or `no signal`, and remember that detectors misclassify in both directions.
+
+1. **Build the sentence inventory.** Walk the document in order. For each paragraph, split body prose into sentences and assign a stable location such as `P12:S3`; use `Table 4.3:R2C3` for table cells. Keep front matter, headings, captions, references, equations, code, URLs, citations, numbers, and statistic labels separate and frozen. Do not split on decimals, ranges, abbreviations, cite keys, or parenthetical years.
+2. **Import report highlights when supplied.** If a Turnitin or other detector PDF or report is provided, extract its coloured highlights or annotations and map each highlighted span to the exact sentence in the source document. Treat a highlighted sentence as a high-priority candidate, not as proof. In Turnitin PDF exports the AI highlight is usually a cyan fill; dark-blue fills in the reference list are link colours and must be ignored. Extend a partial highlight to the full sentence. Never rewrite a frozen table label or statistic cell just because it is highlighted.
+3. **Score each sentence.** Add 2 for a strong tell: staged run-up, `not X but Y`, forced triad, one-line closer, saying that sounds deep, arguing with no one, chatbot residue, knowledge-limit disclaimer or guess, heading repeated in its first sentence, writing about the document instead of its subject, formulaic sequencing, forced lexical variety, over-dense description, inflated significance, shallow `-ing` phrase, sales language, borrowed authority, or a cluster of stock AI words. Add 1 for a weak tell: a single stock word, decorative dash, passive voice, hyphenated pair, lone hedge, lone connective, curly quote, or an overlong sentence whose main claim is buried. Subtract 1 when the sentence matches the supplied sample, the pre-AI baseline, or a legitimate method, result, definition, citation, number, or discipline term.
+4. **Score the paragraph.** Add 1 or 2 when sentences are near-identical in length, paragraphs are evenly sized and developed, the same starter or connector repeats, register and affect never shift, the stance stays relentlessly positive, vocabulary variety is high while phrase reuse is low, reasoning stays general with broad examples, or the paragraph restates its heading. Subtract for authentic variation, specific context, implicit transitions, and genre-appropriate density.
+5. **Assign confidence.** `High`: report highlight plus a strong tell, or a score of 5 or more. `Medium`: score 2 to 4 with no contradictory sample evidence, or a report highlight without linguistic support. `Low`: score 1; leave unless the same tell clusters across the paragraph. `None`: score 0 or less; leave untouched. Write `likely AI` only for high, `suspected` for medium, and `no signal` for low or none.
+6. **Emit the detection map.** Use columns: Location, Sentence excerpt, Signals, Score, Confidence, Evidence impact, Action. Set Action to `rewrite` for high or medium confidence when evidence impact is low or can be protected, `flag for author` when a flagged sentence contains a number, citation, quote, or claim that cannot be changed safely, and `leave` for low or no confidence.
+7. **Rewrite only what the map permits.** Send `rewrite` sentences into the three-pass rewrite. Leave `leave` sentences byte-for-byte. Clean prose is not a candidate just because it is formal, hedged, passive, or long.
+8. **Rescan after rewriting.** Re-run steps 3 to 5 on changed sentences only. If a high or medium signal survives, spot-repair once more; if it still survives, keep the original sentence and flag the reason.
 
 ### Handling supplied text
 
@@ -469,9 +486,10 @@ Keep details that carry the writer's voice unless they hurt meaning: specific un
 
 Provide:
 
-1. **Draft rewrite.** The first humanized version.
-2. **Audit.** A severity-tagged table with location, pattern, severity (high, medium, low), proposed fix, and evidence impact. Then briefly answer: "What makes the below so obviously AI generated?"
-3. **Final rewrite.** Revised after the audit, using sentence-level spot repair only.
-4. **Change summary.** Optional brief note covering patterns removed, claims softened or tied to evidence, fidelity gate result (passed or reverted with reason), and evidence gaps the author must fill.
+1. **Detection map.** A sentence- and paragraph-level map with location, excerpt, signals, score, confidence, evidence impact, and action. State clearly that detector highlights are signals, not proof of authorship.
+2. **Draft rewrite.** The first humanized version of the `rewrite` sentences only.
+3. **Audit.** A severity-tagged table with location, pattern, severity (high, medium, low), proposed fix, and evidence impact. Then briefly answer: "What makes the below so obviously AI generated?"
+4. **Final rewrite.** Revised after the audit, using sentence-level spot repair only.
+5. **Change summary.** Optional brief note covering sentences detected, sentences left untouched, patterns removed, claims softened or tied to evidence, fidelity gate result (passed or reverted with reason), and evidence gaps the author must fill.
 
 Fidelity gate: number recall and negation consistency must be 100 percent. Protected regions must be restored byte-for-byte. If any check fails, keep the original sentence and flag the reason. Confirm that no number, equation, citation, quote, or result was altered.
