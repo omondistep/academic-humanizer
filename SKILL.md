@@ -3,9 +3,10 @@ name: humanizer
 description: Use when humanizing AI-assisted writing of any kind, especially academic papers, theses, research reports, and grant proposals. Remove AI tells while preserving meaning, evidence, citations, numbers, and the author's voice. Trigger for humanize, humanizer, AI writing patterns, voice matching, thesis chapters 4 and 5, APA tables, critical analysis, or proposal aims.
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   merged-from: "humanizer, academic-humanizer, human-thesis-writing, Medium Humanizer article, StealthHumanizer safe safeguards, two supplied CHRP/HRM human samples"
   baseline: "six open-access Warwick PhD theses, 2015 to 2017, six disciplines; pre-2020 academic prose"
+  evidence: "supplied 2025 to 2026 AI-versus-human comparisons, stylometry studies, and a Turnitin AI report"
 ---
 
 # Humanizer
@@ -14,7 +15,7 @@ One skill for human, evidence-bound writing. It combines general AI-tell removal
 
 ## Core principle
 
-Academic writing already has a correct human voice: neutral, precise, and tied to evidence. The job is to strip AI tells without casualizing the prose, and to make every claim match its evidence. Never change a number, result, citation, equation, or quote. This skill is not for evading AI-use disclosure.
+Academic writing already has a correct human voice: neutral, precise, and tied to evidence. The job is to strip AI tells without casualizing the prose, and to make every claim match its evidence. Never change a number, result, citation, equation, or quote. This skill is not for evading AI-use disclosure, and detector scores are not ground truth.
 
 ## Use this skill when
 
@@ -25,9 +26,9 @@ Academic writing already has a correct human voice: neutral, precise, and tied t
 
 ## Workflow
 
-1. **Read everything.** Read the whole manuscript and any writing sample. Note document type: paper, thesis chapter, report, or proposal. Note venue or audience. When a writing sample is supplied, audit it paragraph by paragraph before editing: record language register, sentence-length distribution in the body chapters, sentences per paragraph, paragraph roles, starters, transitions, hedging, and punctuation habits.
+1. **Read everything.** Read the whole manuscript and any writing sample. Note document type: paper, thesis chapter, report, or proposal. Note venue or audience. When a writing sample is supplied, audit it paragraph by paragraph before editing: record language register, sentence-length distribution in the body chapters, sentences per paragraph, paragraph evenness, paragraph roles, starters, transitions, hedging, phrase reuse, and punctuation habits.
 2. **Audit before editing.** Produce a compact table with location, pattern, severity (high, medium, low), proposed fix, and evidence impact. For every empirical claim, note whether evidence is present in the text and whether the verb strength matches that evidence.
-3. **Rewrite in three passes.** Pass 1, voice: add authorial judgment, vary rhythm, use first person where it fits, replace abstractions with specifics, and allow mixed feelings. Pass 2, AI tells: remove the patterns catalogued below. Pass 3, audit: ask "What still gives this away as AI?", answer briefly, then revise once more. Spot-repair only flagged sentences and leave clean prose untouched. Keep the same structure and content. Cover everything the original covered. If the original had five paragraphs, the rewrite has five paragraphs.
+3. **Rewrite in three passes.** Pass 1, voice: add authorial judgment, vary rhythm and paragraph length, reuse the effective term instead of cycling synonyms, use first person where it fits, replace abstractions with specifics, and allow mixed feelings. Pass 2, AI tells: remove the patterns catalogued below. Pass 3, audit: ask "What still gives this away as AI?", answer briefly, then revise once more. Spot-repair only flagged sentences and leave clean prose untouched. Keep the same structure and content. Cover everything the original covered. If the original had five paragraphs, the rewrite has five paragraphs.
 4. **Verify with a fidelity gate.** Treat numbers, dates, negation, cite keys, entities, URLs, equations, symbols, and protected tokens as hard freezes. Number recall and negation consistency must be 100 percent. If anything drifts, block the output and revert that sentence. Read aloud for rhythm and surviving tells. Check top patterns again: contrasts, closers, triads, dashes, and bold labels.
 5. **Report.** Return a draft rewrite, a severity-tagged audit, the final rewrite, and a brief change report covering patterns removed, claims softened or tied to evidence, fidelity gate result (passed or reverted with reason), and any gaps the author must fill.
 
@@ -98,6 +99,21 @@ Typical move in a psychology discussion section: open with a question, propose a
 
 Sources measured: Denny (2015, film), Tang (2017, history), Coetzee (2017, computer science), Sakaguchi (2017, psychology), Nazneen (2017, economics), and Tooker (2017, politics), all PhD theses in the University of Warwick WRAP repository. Other open repositories for future sampling: MIT DSpace, Harvard DASH, UQ eSpace, University of Melbourne Minerva Access, LSE Theses Online, and OATD. These theses are openly readable but remain under author copyright. Measure patterns from them; do not lift sentences.
 
+### AI-versus-human evidence from supplied files (2025 to 2026)
+
+Use this as a second guardrail alongside the pre-AI thesis baseline. The supplied folder contained two Word studies, one labeled CSV, and one Turnitin report. The iScience study compared true and false news in Portuguese written by people and by GPT-4o, Mistral Large, and Llama 3.3 70B using LIWC and SAGE. The SSRN paper by Arahan Kujur compared ten AI essays with ten human essays using stylometry and four detectors. The Turnitin report flagged `23% detected as AI` and explicitly warned that its assessment may misidentify human writing as AI and AI writing as human. The CSV has 500 rows and balanced labels, but its texts are templated, so treat it as weak corroboration only.
+
+Findings that agree across the sources:
+
+- **Rhythm and burstiness:** AI prose has more stable sentence length, lower burstiness, consistent tone, and evenly developed paragraphs. Human prose mixes longer analytic sentences with shorter emphatic ones, shifts priorities, and uses implicit transitions when the logic is clear.
+- **Repetition and vocabulary:** AI prose tends toward high type-token ratio, longer and denser words, low bigram or trigram repetition, and forced lexical variety. Human prose naturally reuses effective phrase frames and plainer words. Do not "fix" a repeated term by cycling synonyms for it.
+- **Register and stance:** AI prose is more formal and standardized, more positive and motivational, less informal, and less likely to show anger, sadness, or doubt. Human prose carries mild evaluative language, negative affect where warranted, personal or temporal references, and small register shifts for emphasis or examples.
+- **Coherence and description:** AI sequencing is explicit and predictable, such as `Firstly ... Secondly ... Finally ...`, and favors visual description over other concrete sensory detail. Human coherence is more organic, with context-specific examples and socially or temporally grounded details.
+- **Argument development:** AI reasoning is correct but general and high level, with broad examples. Human reasoning is more nuanced and tied to particular social, cultural, or experiential contexts.
+- **Detector caution:** perplexity no longer separates modern AI from human text. In the SSRN sample, 30 to 60 percent of AI essays were misclassified as partly or fully human, while polished human essays sometimes received elevated AI scores. Rewrite for voice and evidence, not to chase a detector percentage.
+
+Guardrails: the iScience findings come from Portuguese news and do not transfer perfectly to English academic prose. The SSRN sample was only twenty essays. The CSV's human rows are formulaic, so its first-person and length differences are not reliable human norms. Act on clusters of tells, never on a single metric or detector output, and never invent emotion, experience, or context to mimic a human profile.
+
 Formal-register guard: academic, technical, legal, thesis, and proposal prose stays contraction-free and keeps legitimate hedging unless the author's sample clearly says otherwise. Do not humanize by adding casual contractions, humor, invented personal history, or unsupported opinion.
 
 Without a sample, match the document type. Papers, theses, and technical reports stay neutral and precise. Personal essays keep opinion, uncertainty, and asides. Chat messages, comments, and rants are often already human; leave lowercase, fragments, and emphatic punctuation alone unless a strong tell appears.
@@ -106,7 +122,7 @@ Informal text needs two unrelated tells before a rewrite, except chatbot residue
 
 ### Signs of soulless writing
 
-Even clean prose can feel AI-made when every sentence has the same length and structure, the text only reports neutrally, no uncertainty or mixed feelings appear, first person is absent where it fits, personal writing has no humor or edge, or the whole passage reads like a press release.
+Even clean prose can feel AI-made when every sentence has the same length and structure, paragraphs are evenly sized and developed, the tone never shifts, the stance stays relentlessly positive, the text only reports neutrally, no uncertainty or mixed feelings appear, first person is absent where it fits, personal writing has no humor or edge, or the whole passage reads like a press release.
 
 How to add voice: have opinions where the genre allows, vary rhythm, acknowledge complexity, use I where it fits, let some mess in through asides or self-corrections, and be specific about feelings. In papers, theses, and technical reports, translate this into restrained judgment: say what the evidence means, where it is thin, and what the author concludes. Do not add humor, invented experience, or unsupported claims.
 
@@ -116,7 +132,7 @@ Act on the strong patterns from one sighting. Act on weak patterns only when oth
 
 ### 1. Not X but Y
 
-Watch for: not X but Y; not just, not only, or not merely X, but Y; it's not X, it's Y; X rather than Y; split forms such as "This does not mean X. It means Y."; clipped tails such as "no guessing".
+Watch for: not X but Y; not just, not only, or not merely X, but Y; `not only ... but also`; it's not X, it's Y; X rather than Y; split forms such as "This does not mean X. It means Y."; clipped tails such as "no guessing".
 
 The negative half names something no one claimed, so the positive half sounds larger. State the point directly. Keep a contrast only when it corrects a belief the reader actually holds, or when both halves carry information.
 
@@ -164,7 +180,7 @@ Treat dashes as a register choice, not a universal tell. With a sample, match it
 
 Watch for: to be fair, it's also possible, could potentially, might arguably, in some cases it may, this is an inference.
 
-Repeated hedges often soften an earlier overstatement. Keep a qualifier only when the source supports it and the meaning needs it. Ordinary hedges such as perhaps or tends to are human habits. Weak alone.
+Repeated hedges often soften an earlier overstatement. Keep a qualifier only when the source supports it and the meaning needs it. Ordinary hedges such as perhaps or tends to are human habits. Also watch the opposite failure: the same hedge strength on every claim regardless of evidence. Vary qualification with what the source supports. Weak alone.
 
 ### 10. Hyphenated pairs everywhere
 
@@ -176,7 +192,7 @@ Use active voice when it makes the actor and action clearer. Weak alone. In acad
 
 ### 12. Overused AI words
 
-Watch for: actually, additionally, align with, bolstered, crucial, deep dive, delve, enduring, enhance, garner, gate/gated/gating, highlight as a verb, interplay, intricate, key as an adjective, landscape as an abstract noun, meticulous, pivotal, quietly, robust as figurative praise, showcase, tapestry, testament, underscore as a verb, valuable, vibrant.
+Watch for: actually, additionally, align with, bolstered, crucial, deep dive, delve, enduring, enhance, garner, gate/gated/gating, highlight as a verb, interplay, intricate, key as an adjective, landscape as an abstract noun, meticulous, pivotal, quietly, robust as figurative praise, showcase, tapestry, testament, underscore as a verb, valuable, vibrant. In report-style prose also watch `to ensure`, `it is fundamental`, `following summary`, and `concise overview` when they substitute for the actual finding.
 
 Treat one occurrence as weak evidence. In academic prose these words appear in human writing too, so act when they cluster, repeat across sections, or add nothing to the claim. A formal word outside the list is not a tell by itself.
 
@@ -258,6 +274,24 @@ Keep source credits the reader can follow and caveats that change what the reade
 
 In a reply, lead with the decision. Keep only the fact the reader lacks and the link needed to act. Leave diagnosis and proof for the document that follows.
 
+### 27. Forced lexical variety
+
+Watch for: one referent renamed with a fresh synonym every time; `important` turning into `crucial`, `pivotal`, `vital`, and `essential` in one section; high vocabulary variety with almost no repeated phrase frames.
+
+AI avoids repetition by forcing lexical variety. Human writers reuse the term that works and spend the variation on the argument. Reuse the plain word when it keeps the referent clear; vary the syntax instead of the noun. Weak alone in academic prose, but act when the cycling draws attention or blurs what the sentence is about.
+
+### 28. Formulaic sequencing and even paragraphs
+
+Watch for: `Firstly ... Secondly ... Finally ...`; `In conclusion, it is evident that`; paragraphs of similar length, each with one explicit connector and one evenly developed point; the same rhythm from section start to end.
+
+Humans still use lists when the material is a list. The tell is predictable sequencing where the logic could carry, plus paragraphs that all do the same amount of work. Keep explicit order for real sequences; otherwise let the claim drive the transition and vary paragraph length with the weight of the point.
+
+### 29. Flattened affect and sensory range
+
+Watch for: every claim framed positively or motivationally; negative or null findings softened away; the same neutral tone through a passage that calls for judgment; only visual description in narrative or fieldwork prose.
+
+Report adverse results plainly when the data support them. Add sensory or contextual specificity only when the source provides it, and never invent feeling or experience for academic prose. In technical writing this is weak alone; in reflective or narrative writing it is a stronger tell when several instances cluster.
+
 ## Part B: Academic-specific tells
 
 ### Over-claiming verbs
@@ -296,7 +330,19 @@ Cite the one or two works that matter and say why. Do not drop a bracketed list 
 
 ### Hedging by vagueness
 
-Watch: somewhat, relatively, fairly, to some extent, quite when they replace a number or a reason. Quantify or cut. Keep evidence-tied hedges such as may, suggest, appear, and indicate. Repeated hedges around one claim are the tell, not hedging itself.
+Watch: somewhat, relatively, fairly, to some extent, quite when they replace a number or a reason. Quantify or cut. Keep evidence-tied hedges such as may, suggest, appear, and indicate. Repeated hedges around one claim are the tell, not hedging itself. Uniform hedging across every claim is also a tell; match hedge strength to the evidence for each claim.
+
+### Over-dense description
+
+Watch: stacks of abstract content words, long Latinate verbs where a short verb carries the same meaning, adjective and verb piles, and cumulative syntax that lowers readability without adding information.
+
+AI prose is often lexically dense, vocabulary-heavy, and harder to read than comparable human prose. Prefer the shorter plain word when meaning is unchanged, and check reading ease if a metric is available. Keep technical terms, named methods, symbols, and equations exactly as supplied; density is not a tell when it is the subject matter.
+
+### Uniform register and affect
+
+Watch: the same formal or upbeat tone in every paragraph, generalized motivational claims, no acknowledgment of limits where the source states them, and register that never shifts for an example or a stronger conclusion.
+
+Human academic prose holds a neutral baseline but modulates slightly with the weight of the evidence. State null or negative findings plainly, let examples become concrete, and allow a restrained shift where the author's judgment changes. Do not manufacture emotion, humor, personal history, or sensory detail to create that shift.
 
 ### Boilerplate emphasis
 
@@ -417,7 +463,7 @@ For every aim and promised outcome, ask whether the ambition is matched by credi
 
 Leave watched phrases alone inside quotations, titles, proper names, or passages discussing the phrase itself. Salutations, sign-offs, and a plain "let me know" predate chatbots. Text written before November 30, 2022 is not AI-written. Human writing keeps picking up AI habits, so look for several tells together before acting on weak ones.
 
-Keep details that carry the writer's voice unless they hurt meaning: specific unusual details, mixed feelings, dated references, a first-person choice the writer can explain, and genuine asides or self-corrections.
+Keep details that carry the writer's voice unless they hurt meaning: specific unusual details, mixed feelings, dated references, a first-person choice the writer can explain, and genuine asides or self-corrections. Do not rewrite solely to lower a detector score; detectors misclassify both AI and human text.
 
 ## Output
 
